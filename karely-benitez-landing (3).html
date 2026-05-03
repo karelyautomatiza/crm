@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Karely Benítez · CRM & Automatizaciones B2B</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F9F7F4;
+    --cream-dark: #EDE8E0;
+    --cream-card: #E8E2D8;
+    --orange: #C0442A;
+    --black: #1A0A06;
+    --dark-navy: #C0442A;
+    --cobalt: #7A1F0E;
+    --cobalt-mid: #8C2510;
+    --white: #FFFFFF;
+    --gray: #5A4F4B;
+    --light-gray: #9A8F8A;
+    --tag-bg: #FFFFFF;
+    --tag-border: #D8CFC8;
+    --wine: #7A1F0E;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--dark-navy);
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 64px;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-logo-badge {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: #fff; color: var(--orange);
+    font-weight: 700; font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo span { font-weight: 600; font-size: 15px; color: rgba(255,255,255,.9); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { text-decoration: none; color: rgba(255,255,255,.55); font-size: 14px; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: #fff; }
+  .btn-primary {
+    background: #fff; color: var(--orange);
+    padding: 10px 22px; border-radius: 999px;
+    font-size: 14px; font-weight: 600; text-decoration: none;
+    border: none; cursor: pointer; transition: background .2s, color .2s;
+  }
+  .btn-primary:hover { background: var(--cream-dark); }
+  .btn-orange {
+    background: var(--orange); color: #fff;
+    padding: 13px 26px; border-radius: 999px;
+    font-size: 15px; font-weight: 600; text-decoration: none;
+    border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    transition: background .2s;
+  }
+  .btn-orange:hover { background: #C94410; }
+  .btn-outline {
+    background: transparent; color: var(--black);
+    padding: 13px 26px; border-radius: 999px;
+    font-size: 15px; font-weight: 600; text-decoration: none;
+    border: 2px solid var(--black); cursor: pointer;
+    transition: background .2s, color .2s;
+  }
+  .btn-outline:hover { background: var(--black); color: #fff; }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-size: 12px; font-weight: 700; letter-spacing: .12em;
+    color: var(--orange); text-transform: uppercase; margin-bottom: 12px;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    padding: 80px 48px 60px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    min-height: 85vh;
+  }
+  .hero-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; border: 1.5px solid var(--cream-dark);
+    border-radius: 999px; padding: 6px 16px; margin-bottom: 28px;
+    font-size: 11px; font-weight: 700; letter-spacing: .1em; color: var(--orange);
+  }
+  .hero-pill svg { width: 14px; height: 14px; }
+  .hero-title {
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 800; line-height: 1.1; margin-bottom: 20px;
+    font-family: 'DM Sans', sans-serif;
+    color: #7A1F0E;
+  }
+  .hero-title em {
+    font-style: italic; color: var(--orange);
+    font-family: 'Playfair Display', serif;
+  }
+  .hero-subtitle {
+    font-size: 16px; color: var(--gray); line-height: 1.6;
+    max-width: 480px; margin-bottom: 36px;
+  }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 56px; }
+  .hero-stats { display: flex; gap: 0; }
+  .hero-stat {
+    border-left: 3px solid var(--cream-dark);
+    padding: 0 32px 0 20px;
+  }
+  .hero-stat:first-child { border-left: 3px solid var(--black); }
+  .hero-stat-num { font-size: 28px; font-weight: 800; }
+  .hero-stat-label { font-size: 13px; color: var(--gray); margin-top: 2px; }
+
+  /* hero image side */
+  .hero-image-side { position: relative; display: flex; justify-content: center; }
+  .hero-photo-circle {
+    width: 380px; height: 380px; border-radius: 50%;
+    background: var(--cream-dark);
+    overflow: hidden; position: relative;
+    border: 8px solid var(--cream);
+  }
+  .hero-photo-circle img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-photo-circle .placeholder-photo {
+    width: 100%; height: 100%;
+    background: linear-gradient(145deg, #C8B99A 0%, #A89070 100%);
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+  .tool-badge {
+    position: absolute;
+    background: #fff; border-radius: 999px;
+    padding: 8px 16px; font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; gap: 6px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.08);
+  }
+  .tool-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+  .badge-kommo { top: 40px; left: -20px; }
+  .badge-ac { top: 10px; right: -30px; }
+  .badge-hubspot { right: -50px; top: 45%; }
+  .badge-zapier { bottom: 60px; left: -40px; }
+
+  /* stack ticker */
+  .stack-ticker {
+    background: var(--cream-dark); overflow: hidden;
+    padding: 18px 0; border-top: 1px solid #CCC8BE; border-bottom: 1px solid #CCC8BE;
+  }
+  .ticker-track {
+    display: flex; gap: 56px; align-items: center;
+    animation: ticker 20s linear infinite; width: max-content;
+  }
+  .ticker-label { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: var(--cobalt); flex-shrink: 0; }
+  .ticker-item { font-size: 14px; font-weight: 500; color: var(--gray); flex-shrink: 0; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── SOBRE MÍ ── */
+  #sobre { padding: 100px 48px; display: grid; grid-template-columns: 1fr 1.6fr; gap: 80px; align-items: start; }
+  .sobre-left h2 { font-size: 36px; font-weight: 700; line-height: 1.2; margin-top: 8px; }
+  .sobre-right p { font-size: 17px; line-height: 1.7; color: #444; margin-bottom: 24px; }
+  .sobre-bullets { list-style: none; margin-bottom: 32px; display: flex; flex-direction: column; gap: 14px; }
+  .sobre-bullets li { display: flex; gap: 12px; font-size: 15px; line-height: 1.5; }
+  .sobre-bullets li::before {
+    content: ''; flex-shrink: 0;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--orange); margin-top: 7px;
+  }
+  .sobre-highlight {
+    background: var(--cream-dark); border-radius: 16px; padding: 32px;
+  }
+  .sobre-highlight .big-num {
+    font-size: 48px; font-weight: 800; color: var(--orange);
+    font-family: 'DM Sans', sans-serif; font-style: normal; margin-bottom: 8px;
+  }
+  .sobre-highlight p { font-size: 15px; color: var(--gray); margin: 0; }
+  .link-arrow {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 15px; font-weight: 600; color: var(--black); text-decoration: none;
+    margin-top: 24px; border-bottom: 2px solid var(--black); padding-bottom: 2px;
+    transition: color .2s;
+  }
+  .link-arrow:hover { color: var(--orange); border-color: var(--orange); }
+
+  /* ── SERVICIOS ── */
+  #servicios { padding: 100px 48px; background: var(--white); }
+  #servicios .section-intro { max-width: 680px; margin-bottom: 48px; }
+  #servicios h2 { font-size: 40px; font-weight: 800; line-height: 1.15; margin-bottom: 16px; }
+  #servicios .intro-sub { font-size: 16px; color: var(--gray); }
+  .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .service-card {
+    background: var(--cream-card); border-radius: 20px; padding: 32px;
+    border: 2px solid transparent; transition: border-color .2s;
+  }
+  .service-card:hover { border-color: var(--orange); }
+  .service-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+  .service-num { font-size: 13px; font-weight: 700; color: var(--orange); }
+  .service-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag {
+    background: var(--white); border: 1px solid var(--tag-border);
+    border-radius: 999px; padding: 4px 12px;
+    font-size: 10px; font-weight: 700; letter-spacing: .06em; color: var(--black);
+  }
+  .service-card h3 { font-size: 22px; font-weight: 800; margin-bottom: 20px; }
+  .service-field-label { font-size: 11px; font-weight: 700; letter-spacing: .1em; color: var(--orange); margin-bottom: 6px; }
+  .service-field-text { font-size: 14px; color: var(--gray); line-height: 1.5; margin-bottom: 20px; }
+  .service-card hr { border: none; border-top: 1px dashed #C4BFB5; margin: 20px 0; }
+  .service-card-bottom { display: flex; justify-content: space-between; align-items: center; }
+  .result-label { font-size: 11px; font-weight: 700; letter-spacing: .1em; color: var(--gray); margin-bottom: 4px; }
+  .result-text { font-size: 16px; font-weight: 700; }
+  .btn-small {
+    background: var(--black); color: #fff;
+    padding: 10px 20px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; text-decoration: none;
+    border: none; cursor: pointer; white-space: nowrap;
+    transition: background .2s;
+  }
+  .btn-small:hover { background: #333; }
+
+  /* ── CASOS ── */
+  #casos { padding: 100px 48px; }
+  #casos h2 { font-size: 40px; font-weight: 800; margin-bottom: 12px; }
+  #casos .intro-sub { font-size: 16px; color: var(--gray); margin-bottom: 48px; }
+  .cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .case-card {
+    background: var(--white); border-radius: 20px; padding: 28px;
+    display: flex; flex-direction: column; cursor: pointer;
+    border: 2px solid transparent; transition: border-color .2s, transform .2s;
+  }
+  .case-card:hover { border-color: var(--orange); transform: translateY(-2px); }
+  .case-industry { font-size: 11px; font-weight: 700; letter-spacing: .1em; color: var(--gray); margin-bottom: 10px; }
+  .case-card h3 { font-size: 22px; font-weight: 800; line-height: 1.2; margin-bottom: 12px; }
+  .case-card p { font-size: 14px; color: var(--gray); line-height: 1.5; margin-bottom: 16px; flex: 1; }
+  .case-result { font-size: 14px; font-weight: 700; color: var(--orange); display: flex; align-items: center; gap: 6px; margin-bottom: 16px; }
+  .case-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px; }
+  .case-card hr { border: none; border-top: 1px dashed #E0DAD0; margin-bottom: 16px; }
+  .link-more { font-size: 14px; font-weight: 600; color: var(--black); text-decoration: none; display: flex; align-items: center; gap: 4px; }
+  .link-more:hover { color: var(--orange); }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,.5); align-items: flex-start; justify-content: center;
+    padding: 40px 20px; overflow-y: auto;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--white); border-radius: 24px; padding: 48px;
+    max-width: 640px; width: 100%; position: relative;
+    animation: modalIn .25s ease;
+  }
+  @keyframes modalIn { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+  .modal-close {
+    position: absolute; top: 20px; right: 20px;
+    background: transparent; border: 2px solid var(--cream-dark);
+    border-radius: 50%; width: 36px; height: 36px;
+    font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    color: var(--gray);
+  }
+  .modal-industry { font-size: 11px; font-weight: 700; letter-spacing: .1em; color: var(--orange); margin-bottom: 8px; }
+  .modal h2 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+  .modal .modal-desc { font-size: 15px; color: var(--gray); margin-bottom: 28px; line-height: 1.5; }
+  .modal-section-label { font-size: 11px; font-weight: 700; letter-spacing: .1em; color: var(--orange); margin-bottom: 8px; margin-top: 24px; }
+  .modal p.modal-text { font-size: 15px; line-height: 1.6; color: #444; }
+  .modal-stack { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .modal-stack .tag { background: var(--cream); border-color: var(--cream-dark); }
+  .metrics-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  .metrics-table th { background: var(--cream-dark); font-size: 11px; font-weight: 700; letter-spacing: .08em; padding: 12px 16px; text-align: left; }
+  .metrics-table th.after { color: var(--orange); }
+  .metrics-table td { padding: 14px 16px; font-size: 14px; border-bottom: 1px solid var(--cream); }
+  .metrics-table td.after { font-weight: 700; }
+  .modal-quote {
+    background: var(--cream); border-left: 4px solid var(--orange);
+    border-radius: 0 12px 12px 0; padding: 24px; margin-top: 24px;
+  }
+  .modal-quote .quote-icon { font-size: 24px; color: var(--orange); margin-bottom: 10px; display: block; }
+  .modal-quote p { font-size: 15px; line-height: 1.6; font-style: italic; margin-bottom: 12px; }
+  .modal-quote .quote-author { font-size: 13px; font-weight: 600; }
+  .modal-quote .quote-role { font-size: 13px; color: var(--gray); }
+
+  /* ── PROCESO ── */
+  #proceso { padding: 100px 48px; background: var(--white); }
+  #proceso h2 { font-size: 40px; font-weight: 800; margin-bottom: 48px; }
+  .proceso-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .proceso-card { background: var(--cream); border-radius: 20px; padding: 32px; }
+  .proceso-num-badge {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--orange); color: #fff;
+    font-size: 16px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+  }
+  .proceso-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .proceso-card h3 { font-size: 22px; font-weight: 800; }
+  .proceso-duration { font-size: 11px; font-weight: 700; color: var(--gray); letter-spacing: .08em; text-transform: uppercase; }
+  .proceso-desc { font-size: 14px; color: var(--gray); line-height: 1.6; margin-bottom: 20px; }
+  .proceso-card hr { border: none; border-top: 1px dashed #C4BFB5; margin-bottom: 20px; }
+  .entregables-label { font-size: 11px; font-weight: 700; letter-spacing: .1em; color: var(--orange); margin-bottom: 10px; }
+  .entregables-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .entregables-list li { display: flex; gap: 8px; font-size: 14px; align-items: center; }
+  .entregables-list li::before {
+    content: ''; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--orange); flex-shrink: 0;
+  }
+
+  /* ── TESTIMONIOS ── */
+  #testimonios { padding: 100px 48px; }
+  #testimonios h2 { font-size: 40px; font-weight: 800; margin-bottom: 48px; }
+  .testimonios-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .testimonio-card {
+    background: var(--white); border-radius: 20px; padding: 28px;
+    border: 2px solid transparent;
+  }
+  .testimonio-card.featured { border-color: var(--orange); }
+  .quote-icon {
+    display: block; margin-bottom: 16px;
+    width: 32px; height: 24px;
+    position: relative;
+  }
+  .quote-icon::before, .quote-icon::after {
+    content: '';
+    position: absolute;
+    width: 11px; height: 18px;
+    border-top: 3px solid var(--orange);
+    border-left: 3px solid var(--orange);
+    border-radius: 2px 0 0 0;
+  }
+  .quote-icon::before { left: 0; top: 0; }
+  .quote-icon::after { left: 14px; top: 0; }
+  .testimonio-card blockquote { font-size: 15px; line-height: 1.7; margin-bottom: 20px; color: #333; }
+  .testimonio-card hr { border: none; border-top: 1px dashed #E0DAD0; margin-bottom: 16px; }
+  .testimonio-author { font-size: 14px; font-weight: 700; }
+  .testimonio-role { font-size: 13px; color: var(--gray); }
+
+  /* ── CONTACTO ── */
+  #contacto {
+    padding: 100px 48px;
+    background: #C0442A;
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: center;
+    position: relative;
+  }
+  .contacto-left .section-label { color: rgba(255,255,255,.6); letter-spacing: .14em; }
+  .contacto-left h2 { font-size: 48px; font-weight: 800; color: #fff; line-height: 1.1; margin-bottom: 16px; letter-spacing: -.01em; }
+  .contacto-left p { font-size: 16px; color: rgba(255,255,255,.75); line-height: 1.7; margin-bottom: 36px; }
+  .contacto-ctas { display: flex; flex-direction: column; gap: 12px; }
+  .contacto-link {
+    display: flex; align-items: center; gap: 14px;
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
+    border-radius: 10px; padding: 16px 20px; text-decoration: none; color: #fff;
+    transition: background .2s, border-color .2s;
+  }
+  .contacto-link:hover { background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.5); }
+  .contacto-link-label { font-size: 10px; letter-spacing: .14em; font-weight: 700; color: rgba(255,255,255,.55); margin-bottom: 2px; text-transform: uppercase; }
+  .contacto-link-val { font-size: 15px; font-weight: 600; color: #fff; }
+  .contacto-form-wrap {
+    background: #fff; border-radius: 24px; padding: 44px;
+    box-shadow: 0 24px 64px rgba(0,0,0,.25), 0 4px 16px rgba(0,0,0,.12);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .form-group label { font-size: 13px; font-weight: 600; color: var(--black); }
+  .form-group input, .form-group textarea {
+    border: 1.5px solid var(--cream-dark); border-radius: 10px;
+    padding: 12px 16px; font-size: 14px; font-family: inherit;
+    background: var(--white); color: var(--black);
+    outline: none; transition: border-color .2s;
+    resize: vertical;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--orange); }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: #BBBBBB; }
+  .form-char { font-size: 12px; color: var(--light-gray); text-align: right; margin-top: 4px; }
+  .btn-send {
+    width: 100%; background: #C0442A; color: #fff;
+    padding: 15px; border-radius: 12px;
+    font-size: 15px; font-weight: 700; border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: background .2s; margin-bottom: 12px;
+  }
+  .btn-send:hover { background: #7A1F0E; }
+  .form-disclaimer { font-size: 12px; color: var(--light-gray); text-align: center; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--cream-dark); padding: 60px 48px 24px;
+    border-top: 3px solid var(--orange);
+  }
+  .footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 60px; margin-bottom: 48px; }
+  .footer-brand .nav-logo { margin-bottom: 16px; }
+  .footer-brand .nav-logo span { color: var(--black); }
+  .footer-brand .nav-logo-badge { background: var(--orange); color: #fff; }
+  .footer-brand p { font-size: 14px; color: var(--gray); line-height: 1.6; max-width: 280px; margin-bottom: 20px; }
+  .footer-social { display: flex; gap: 10px; }
+  .social-btn {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1.5px solid var(--cream-card);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gray); text-decoration: none; font-size: 11px; font-weight: 700; letter-spacing: .02em;
+    transition: border-color .2s, color .2s;
+  }
+  .social-btn:hover { border-color: var(--orange); color: var(--orange); }
+  .footer-col h4 { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 20px; color: var(--light-gray); }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-col ul li a { font-size: 14px; color: var(--gray); text-decoration: none; transition: color .2s; }
+  .footer-col ul li a:hover { color: var(--orange); }
+  .footer-contact-item { font-size: 14px; color: var(--gray); margin-bottom: 10px; }
+  .footer-link-orange { font-size: 14px; font-weight: 700; color: var(--orange); text-decoration: none; display: flex; align-items: center; gap: 4px; }
+  .footer-link-orange:hover { text-decoration: underline; }
+  .footer-bottom { border-top: 1px solid var(--cream-card); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-bottom p { font-size: 13px; color: var(--light-gray); }
+  .footer-bottom a { font-size: 13px; color: var(--light-gray); text-decoration: none; }
+  .footer-bottom a:hover { color: var(--orange); }
+
+  /* Responsive basic */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; padding: 60px 24px; }
+    .hero-image-side { display: none; }
+    #sobre { grid-template-columns: 1fr; padding: 60px 24px; }
+    #servicios, #casos, #proceso, #testimonios, #contacto { padding: 60px 24px; }
+    .services-grid, .cases-grid, .proceso-grid, .testimonios-grid { grid-template-columns: 1fr; }
+    #contacto { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { padding: 40px 24px 24px; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-badge">KB</div>
+    <span>Karely Benítez</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#casos">Casos</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#testimonios">Testimonios</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#contacto" class="btn-primary">Agenda tu consultoría</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+      CRM · AUTOMATIZACIONES · OPERACIONES COMERCIALES
+    </div>
+    <h1 class="hero-title">
+      CRM y automatizaciones que cierran más,<br>
+      <em>con menos fricción.</em>
+    </h1>
+    <p class="hero-subtitle">
+      Implemento sistemas comerciales medibles para cualquier negocio: orden en el pipeline, seguimientos automáticos sin perder el toque humano y reportes que sí se leen.
+    </p>
+    <div class="hero-ctas">
+      <a href="#contacto" class="btn-orange">Agenda tu consultoría →</a>
+      <a href="#casos" class="btn-outline">Ver casos</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num count-up" data-prefix="+" data-target="80">+80</div>
+        <div class="hero-stat-label">asesores comerciales<br>capacitados</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num count-up" data-prefix="+" data-target="25">+25</div>
+        <div class="hero-stat-label">configuraciones de<br>CRM y proyectos</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num count-up" data-prefix="-" data-suffix="%" data-target="62">-62%</div>
+        <div class="hero-stat-label">tiempo en tareas<br>repetitivas</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-image-side">
+    <div class="tool-badge badge-kommo">
+      <span class="dot"></span> Kommo
+    </div>
+    <div class="tool-badge badge-ac">
+      <span class="dot"></span> ActiveCampaign
+    </div>
+    <div class="hero-photo-circle">
+      <div class="placeholder-photo"></div>
+    </div>
+    <div class="tool-badge badge-hubspot">
+      <span class="dot"></span> HubSpot
+    </div>
+    <div class="tool-badge badge-zapier">
+      <span class="dot"></span> Zapier
+    </div>
+  </div>
+</section>
+
+<!-- STACK TICKER -->
+<div class="stack-ticker">
+  <div class="ticker-track">
+    <span class="ticker-label">STACK QUE OPERO</span>
+    <span class="ticker-item">Mailchimp</span>
+    <span class="ticker-item">Kommo</span>
+    <span class="ticker-item">ActiveCampaign</span>
+    <span class="ticker-item">HubSpot</span>
+    <span class="ticker-item">Zapier</span>
+    <span class="ticker-item">WhatsApp Business</span>
+    <span class="ticker-item">Google Sheets</span>
+    <span class="ticker-item">Notion</span>
+    <span class="ticker-item">Slack</span>
+    <!-- duplicate for seamless loop -->
+    <span class="ticker-label">STACK QUE OPERO</span>
+    <span class="ticker-item">Mailchimp</span>
+    <span class="ticker-item">Kommo</span>
+    <span class="ticker-item">ActiveCampaign</span>
+    <span class="ticker-item">HubSpot</span>
+    <span class="ticker-item">Zapier</span>
+    <span class="ticker-item">WhatsApp Business</span>
+    <span class="ticker-item">Google Sheets</span>
+    <span class="ticker-item">Notion</span>
+    <span class="ticker-item">Slack</span>
+  </div>
+</div>
+
+<!-- SOBRE MÍ -->
+<section id="sobre">
+  <div class="sobre-left">
+    <div class="section-label">SOBRE MÍ</div>
+    <h2>Hola, soy Karely.</h2>
+  </div>
+  <div class="sobre-right">
+    <p>Llevo años convirtiendo procesos comerciales caóticos en máquinas predecibles de cierre. No vendo una herramienta: diseño un sistema —CRM, automatización y rituales de equipo— que tu negocio realmente adopta.</p>
+    <ul class="sobre-bullets">
+      <li>He capacitado y asesorado a más de 80 asesores comerciales.</li>
+      <li>Soy proactiva para analizar e identificar puntos de dolor y armar estrategias accionables.</li>
+      <li>He realizado más de 25 configuraciones de CRM y proyectos a la medida.</li>
+    </ul>
+    <div class="sobre-highlight">
+      <div class="big-num">+80 asesores</div>
+      <p>capacitados y +25 proyectos de CRM implementados con resultados medibles.</p>
+    </div>
+    <a href="#contacto" class="link-arrow">Conversemos sobre tu proyecto ↗</a>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="section-intro">
+    <div class="section-label">SERVICIOS</div>
+    <h2>Cuatro frentes para que tu equipo venda más con menos fricción.</h2>
+    <p class="intro-sub">Cada servicio combina estrategia comercial, configuración técnica y acompañamiento para asegurar adopción real.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-card-top">
+        <span class="service-num">01</span>
+        <div class="service-tags">
+          <span class="tag">KOMMO</span><span class="tag">HUBSPOT</span><span class="tag">ACTIVECAMPAIGN</span>
+        </div>
+      </div>
+      <h3>Consultoría CRM</h3>
+      <div class="service-field-label">DOLOR</div>
+      <p class="service-field-text">Tu CRM no refleja cómo vende tu equipo y nadie lo usa con disciplina.</p>
+      <div class="service-field-label">SOLUCIÓN</div>
+      <p class="service-field-text">Auditoría del proceso comercial, redefinición de etapas, criterios de avance y SLA por etapa. Entregables ejecutables, no PowerPoints.</p>
+      <hr/>
+      <div class="service-card-bottom">
+        <div>
+          <div class="result-label">RESULTADO</div>
+          <div class="result-text">Adopción del CRM &gt; 85% en 30 días.</div>
+        </div>
+        <a href="#contacto" class="btn-small">Diagnóstico →</a>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-card-top">
+        <span class="service-num">02</span>
+        <div class="service-tags">
+          <span class="tag">KOMMO</span><span class="tag">HUBSPOT</span><span class="tag">ZAPIER</span>
+        </div>
+      </div>
+      <h3>Implementación CRM</h3>
+      <div class="service-field-label">DOLOR</div>
+      <p class="service-field-text">Compraste un CRM y sigues operando en hojas de cálculo y WhatsApp.</p>
+      <div class="service-field-label">SOLUCIÓN</div>
+      <p class="service-field-text">Configuración end-to-end: pipelines, campos, permisos, dashboards, integración con WhatsApp, formularios y email marketing.</p>
+      <hr/>
+      <div class="service-card-bottom">
+        <div>
+          <div class="result-label">RESULTADO</div>
+          <div class="result-text">Pipeline 100% trazable y reportes en tiempo real.</div>
+        </div>
+        <a href="#contacto" class="btn-small">Diagnóstico →</a>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-card-top">
+        <span class="service-num">03</span>
+        <div class="service-tags">
+          <span class="tag">ACTIVECAMPAIGN</span><span class="tag">ZAPIER</span><span class="tag">HUBSPOT</span>
+        </div>
+      </div>
+      <h3>Automatizaciones de Marketing y Ventas</h3>
+      <div class="service-field-label">DOLOR</div>
+      <p class="service-field-text">Los seguimientos dependen de la memoria del asesor.</p>
+      <div class="service-field-label">SOLUCIÓN</div>
+      <p class="service-field-text">Secuencias multicanal, asignaciones automáticas, recordatorios inteligentes, lead scoring y nurturing por segmento.</p>
+      <hr/>
+      <div class="service-card-bottom">
+        <div>
+          <div class="result-label">RESULTADO</div>
+          <div class="result-text">–62% tiempo en tareas operativas repetitivas.</div>
+        </div>
+        <a href="#contacto" class="btn-small">Diagnóstico →</a>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-card-top">
+        <span class="service-num">04</span>
+        <div class="service-tags">
+          <span class="tag">KOMMO</span><span class="tag">HUBSPOT</span><span class="tag">NOTION</span>
+        </div>
+      </div>
+      <h3>Capacitación y Acompañamiento</h3>
+      <div class="service-field-label">DOLOR</div>
+      <p class="service-field-text">Implementaste, pero el equipo volvió a sus viejos hábitos.</p>
+      <div class="service-field-label">SOLUCIÓN</div>
+      <p class="service-field-text">Onboarding por rol, playbooks comerciales, sesiones quincenales de revisión y mejora continua basada en métricas.</p>
+      <hr/>
+      <div class="service-card-bottom">
+        <div>
+          <div class="result-label">RESULTADO</div>
+          <div class="result-text">+24% en tasa de cierre asistida por CRM.</div>
+        </div>
+        <a href="#contacto" class="btn-small">Diagnóstico →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASOS -->
+<section id="casos">
+  <div class="section-label">CASOS DE ESTUDIO</div>
+  <h2>Resultados medibles, no promesas.</h2>
+  <p class="intro-sub">Selección de proyectos con métricas reales antes/después.</p>
+  <div class="cases-grid">
+    <div class="case-card" onclick="openModal('caso1')">
+      <div class="case-industry">EDUCACIÓN</div>
+      <h3>Pipeline trazable y +47% de inscripciones</h3>
+      <p>Migración de WhatsApp + libreta a un CRM con automatizaciones de seguimiento y reasignación.</p>
+      <div class="case-result">↗ +47% inscripciones</div>
+      <div class="case-tags">
+        <span class="tag">KOMMO</span>
+        <span class="tag">WHATSAPP BUSINESS</span>
+        <span class="tag">ZAPIER</span>
+        <span class="tag">GOOGLE SHEETS</span>
+      </div>
+      <hr/>
+      <a class="link-more">Ver caso completo →</a>
+    </div>
+    <div class="case-card" onclick="openModal('caso2')">
+      <div class="case-industry">ANÁLISIS & DATOS</div>
+      <h3>Medición de base de datos para evaluar el rendimiento real</h3>
+      <p>Limpieza, segmentación y dashboards de una base de datos comercial sin gobernanza para conocer la salud real del pipeline.</p>
+      <div class="case-result">↗ Visibilidad real del pipeline</div>
+      <div class="case-tags">
+        <span class="tag">HUBSPOT</span>
+        <span class="tag">GOOGLE SHEETS</span>
+        <span class="tag">ZAPIER</span>
+      </div>
+      <hr/>
+      <a class="link-more">Ver caso completo →</a>
+    </div>
+    <div class="case-card" onclick="openModal('caso3')">
+      <div class="case-industry">INMOBILIARIO</div>
+      <h3>-62% en tiempo operativo, mismo equipo</h3>
+      <p>Automatización end-to-end del flujo desde portal inmobiliario hasta firma.</p>
+      <div class="case-result">↗ +62% productividad</div>
+      <div class="case-tags">
+        <span class="tag">KOMMO</span>
+        <span class="tag">ZAPIER</span>
+        <span class="tag">WHATSAPP BUSINESS</span>
+      </div>
+      <hr/>
+      <a class="link-more">Ver caso completo →</a>
+    </div>
+  </div>
+</section>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-caso1" onclick="closeModal(event, 'caso1')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModalDirect('caso1')">✕</button>
+    <div class="modal-industry">EDUCACIÓN</div>
+    <h2>Pipeline trazable y +47% de inscripciones</h2>
+    <p class="modal-desc">Migración de WhatsApp + libreta a un CRM con automatizaciones de seguimiento y reasignación.</p>
+    <div class="modal-section-label">PROBLEMA</div>
+    <p class="modal-text">Más de 200 prospectos al mes se perdían entre conversaciones de WhatsApp sin responsable claro ni seguimiento.</p>
+    <div class="modal-section-label">SOLUCIÓN TÉCNICA</div>
+    <p class="modal-text">Implementación de Kommo con pipeline por nivel de interés, integración WhatsApp Business + formulario web, automatizaciones de bienvenida y reasignación automática cuando un lead queda sin respuesta. Reporte semanal automático a dirección.</p>
+    <div class="modal-section-label">STACK UTILIZADO</div>
+    <div class="modal-stack">
+      <span class="tag">Kommo</span><span class="tag">WhatsApp Business</span><span class="tag">Zapier</span><span class="tag">Google Sheets</span>
+    </div>
+    <div class="modal-section-label">MÉTRICAS ANTES / DESPUÉS</div>
+    <table class="metrics-table">
+      <thead><tr><th>MÉTRICA</th><th>ANTES</th><th class="after">DESPUÉS</th></tr></thead>
+      <tbody>
+        <tr><td>Leads</td><td>200/mes</td><td class="after">210/mes</td></tr>
+        <tr><td>Response Time</td><td>9h</td><td class="after">18 min</td></tr>
+        <tr><td>Conversión</td><td>11%</td><td class="after">16.2%</td></tr>
+      </tbody>
+    </table>
+    <div class="modal-quote">
+      <span class="quote-icon">❝</span>
+      <p>"Hoy atiendo más prospectos en menos tiempo y aumenté inscripciones. Karely fue paciente, técnica y siempre disponible."</p>
+      <div class="quote-author">Director comercial</div>
+      <div class="quote-role">Sector educativo</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-caso2" onclick="closeModal(event, 'caso2')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModalDirect('caso2')">✕</button>
+    <div class="modal-industry">ANÁLISIS & DATOS</div>
+    <h2>Medición de base de datos para evaluar el rendimiento real</h2>
+    <p class="modal-desc">Limpieza, segmentación y dashboards de una base de datos comercial sin gobernanza para conocer la salud real del pipeline.</p>
+    <div class="modal-section-label">PROBLEMA</div>
+    <p class="modal-text">Una base de contactos creciendo sin control, duplicados, campos vacíos y métricas que no reflejaban el rendimiento real del equipo de ventas.</p>
+    <div class="modal-section-label">SOLUCIÓN TÉCNICA</div>
+    <p class="modal-text">Auditoría completa de la base de datos, normalización de campos clave, deduplicación, definición de KPIs operativos (tasa de contacto, conversión por etapa, leads por fuente) y construcción de dashboards en tiempo real para dirección y equipo comercial.</p>
+    <div class="modal-section-label">STACK UTILIZADO</div>
+    <div class="modal-stack">
+      <span class="tag">HubSpot</span><span class="tag">Google Sheets</span><span class="tag">Zapier</span>
+    </div>
+    <div class="modal-section-label">MÉTRICAS ANTES / DESPUÉS</div>
+    <table class="metrics-table">
+      <thead><tr><th>MÉTRICA</th><th>ANTES</th><th class="after">DESPUÉS</th></tr></thead>
+      <tbody>
+        <tr><td>Duplicados</td><td>21%</td><td class="after">1.4%</td></tr>
+        <tr><td>Campos Clave completos</td><td>54%</td><td class="after">97%</td></tr>
+        <tr><td>Visibilidad KPIs</td><td>Manual / mensual</td><td class="after">En vivo / semanal</td></tr>
+      </tbody>
+    </table>
+    <div class="modal-quote">
+      <span class="quote-icon">❝</span>
+      <p>"Por fin sabemos qué está pasando con nuestra base. Las decisiones dejaron de ser intuición."</p>
+      <div class="quote-author">Gerente de operaciones</div>
+      <div class="quote-role">Empresa de servicios</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-caso3" onclick="closeModal(event, 'caso3')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModalDirect('caso3')">✕</button>
+    <div class="modal-industry">INMOBILIARIO</div>
+    <h2>-62% en tiempo operativo, mismo equipo</h2>
+    <p class="modal-desc">Automatización end-to-end del flujo desde portal inmobiliario hasta firma.</p>
+    <div class="modal-section-label">PROBLEMA</div>
+    <p class="modal-text">Asesores invertían 3h diarias copiando datos entre portales, Excel y WhatsApp; tiempos de respuesta de horas.</p>
+    <div class="modal-section-label">SOLUCIÓN TÉCNICA</div>
+    <p class="modal-text">Integración entre portales, formularios y WhatsApp con Kommo. Plantillas dinámicas, recordatorios y firma de visita automatizada para que el asesor enfoque su tiempo en cerrar.</p>
+    <div class="modal-section-label">STACK UTILIZADO</div>
+    <div class="modal-stack">
+      <span class="tag">Kommo</span><span class="tag">Zapier</span><span class="tag">WhatsApp Business</span>
+    </div>
+    <div class="modal-section-label">MÉTRICAS ANTES / DESPUÉS</div>
+    <table class="metrics-table">
+      <thead><tr><th>MÉTRICA</th><th>ANTES</th><th class="after">DESPUÉS</th></tr></thead>
+      <tbody>
+        <tr><td>Tiempo operativo/día</td><td>3h/día</td><td class="after">1h 8min/día</td></tr>
+        <tr><td>Primera respuesta</td><td>2h 40min</td><td class="after">6 min</td></tr>
+        <tr><td>Deals cerrados</td><td>8/mes</td><td class="after">13/mes</td></tr>
+      </tbody>
+    </table>
+    <div class="modal-quote">
+      <span class="quote-icon">❝</span>
+      <p>"Recuperamos dos jornadas por asesor cada semana. Eso, sumado a tiempos de respuesta en minutos, cambió el negocio."</p>
+      <div class="quote-author">Director comercial</div>
+      <div class="quote-role">Sector inmobiliario</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROCESO -->
+<section id="proceso">
+  <div class="section-label">PROCESO</div>
+  <h2>Tres pasos. Resultados acumulativos.</h2>
+  <div class="proceso-grid">
+    <div class="proceso-card">
+      <div class="proceso-num-badge">01</div>
+      <div class="proceso-card-top">
+        <h3>Diagnóstico</h3>
+        <span class="proceso-duration">1–2 SEMANAS</span>
+      </div>
+      <p class="proceso-desc">Auditoría comercial, mapeo de procesos y entrevistas con asesores. Salida: plan ejecutable con prioridades, KPIs y stack recomendado.</p>
+      <hr/>
+      <div class="entregables-label">ENTREGABLES</div>
+      <ul class="entregables-list">
+        <li>Mapa de procesos</li>
+        <li>Plan de implementación</li>
+        <li>KPIs base</li>
+      </ul>
+    </div>
+    <div class="proceso-card">
+      <div class="proceso-num-badge">02</div>
+      <div class="proceso-card-top">
+        <h3>Implementación</h3>
+        <span class="proceso-duration">2–6 SEMANAS</span>
+      </div>
+      <p class="proceso-desc">Configuración del CRM, automatizaciones, integraciones y dashboards. Entrega iterativa con sesiones de validación.</p>
+      <hr/>
+      <div class="entregables-label">ENTREGABLES</div>
+      <ul class="entregables-list">
+        <li>CRM operativo</li>
+        <li>Automatizaciones</li>
+        <li>Dashboards & reportes</li>
+      </ul>
+    </div>
+    <div class="proceso-card">
+      <div class="proceso-num-badge">03</div>
+      <div class="proceso-card-top">
+        <h3>Acompañamiento</h3>
+        <span class="proceso-duration">MENSUAL CONTINUO</span>
+      </div>
+      <p class="proceso-desc">Capacitación, mejora continua, monitoreo de adopción y ajuste de automatizaciones según resultados reales.</p>
+      <hr/>
+      <div class="entregables-label">ENTREGABLES</div>
+      <ul class="entregables-list">
+        <li>Onboarding de equipo</li>
+        <li>Playbooks</li>
+        <li>Revisión mensual de KPIs</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section id="testimonios">
+  <div class="section-label">TESTIMONIOS</div>
+  <h2>Lo que dicen quienes ya lo viven.</h2>
+  <div class="testimonios-grid">
+    <div class="testimonio-card">
+      <span class="quote-icon">❝</span>
+      <blockquote>"Karely fue una gran profesional y compañera durante la implementación del CRM. Hoy atiendo más prospectos en menos tiempo y he aumentado mis inscripciones."</blockquote>
+      <hr/>
+      <div class="testimonio-author">Director comercial</div>
+      <div class="testimonio-role">Sector educativo</div>
+    </div>
+    <div class="testimonio-card featured">
+      <span class="quote-icon">❝</span>
+      <blockquote>"Lo mejor de trabajar con Karely es que entiende ventas, no solo herramientas. Eso hace toda la diferencia en la adopción del equipo."</blockquote>
+      <hr/>
+      <div class="testimonio-author">Gerente comercial</div>
+      <div class="testimonio-role">Empresa de servicios</div>
+    </div>
+    <div class="testimonio-card">
+      <span class="quote-icon">❝</span>
+      <blockquote>"Implementación impecable y sobre todo, acompañamiento. No te deja sola con un CRM bonito que nadie usa."</blockquote>
+      <hr/>
+      <div class="testimonio-author">Director comercial</div>
+      <div class="testimonio-role">Sector inmobiliario</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="contacto-left">
+    <div class="section-label">HABLEMOS</div>
+    <h2>¿Listo para ordenar tu proceso comercial?</h2>
+    <p>Platiquemos sobre tu negocio. Cuéntame brevemente tu contexto. Te respondo en menos de 24h hábiles con próximos pasos concretos —sin comprometerte a nada.</p>
+    <div class="contacto-ctas">
+      <a href="#contacto" class="btn-orange" style="justify-content:center; background:#fff; color:#C0442A;">
+        Agenda tu consultoría →
+      </a>
+      <a href="mailto:w.karelybenitez@gmail.com" class="contacto-link">
+        <span class="contact-icon">—</span>
+        <div>
+          <div class="contacto-link-label">EMAIL</div>
+          <div class="contacto-link-val">w.karelybenitez@gmail.com</div>
+        </div>
+      </a>
+      <a href="https://wa.me/529991378636" class="contacto-link" target="_blank">
+        <span class="contact-icon">—</span>
+        <div>
+          <div class="contacto-link-label">WHATSAPP</div>
+          <div class="contacto-link-val">+52 999 137 8636</div>
+        </div>
+      </a>
+    </div>
+  </div>
+  <div class="contacto-form-wrap">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nombre</label>
+        <input type="text" placeholder="María Hernández"/>
+      </div>
+      <div class="form-group">
+        <label>Empresa</label>
+        <input type="text" placeholder="Acme Inc."/>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="maria@empresa.com"/>
+      </div>
+      <div class="form-group">
+        <label>Teléfono (opcional)</label>
+        <input type="tel" placeholder="+52 999 000 0000"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Cuéntame brevemente tu proyecto</label>
+      <textarea rows="4" id="proyecto" maxlength="400" oninput="updateChar()" placeholder="Ej: Tenemos 12k contactos en Mailchimp y un Kommo subutilizado..."></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:12px;color:#999">Máximo 400 caracteres.</span>
+        <span class="form-char" id="charCount">0/400</span>
+      </div>
+    </div>
+    <button class="btn-send">Enviar mensaje →</button>
+    <p class="form-disclaimer">Al enviar aceptas que te contactemos sobre tu proyecto. No spam, nunca.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="display:inline-flex;margin-bottom:14px;">
+        <div class="nav-logo-badge">KB</div>
+        <span>Karely Benítez</span>
+      </a>
+      <p>Especialista en CRM y automatizaciones. Diseño sistemas comerciales medibles para negocios que quieren cerrar más con menos fricción.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn" title="LinkedIn">Li</a>
+        <a href="mailto:w.karelybenitez@gmail.com" class="social-btn" title="Email">Em</a>
+        <a href="https://wa.me/529991378636" class="social-btn" title="WhatsApp">Wa</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>NAVEGACIÓN</h4>
+      <ul>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#casos">Casos</a></li>
+        <li><a href="#proceso">Proceso</a></li>
+        <li><a href="#testimonios">Testimonios</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>CONTACTO</h4>
+      <p class="footer-contact-item">w.karelybenitez@gmail.com</p>
+      <p class="footer-contact-item">+52 999 137 8636</p>
+      <a href="#contacto" class="footer-link-orange">Agenda tu consultoría →</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Karely Benítez · Todos los derechos reservados.</p>
+    <a href="#">Privacidad</a>
+  </div>
+</footer>
+
+<script>
+  function openModal(id) {
+    document.getElementById('modal-' + id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(event, id) {
+    if (event.target === document.getElementById('modal-' + id)) {
+      closeModalDirect(id);
+    }
+  }
+  function closeModalDirect(id) {
+    document.getElementById('modal-' + id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function updateChar() {
+    const el = document.getElementById('proyecto');
+    document.getElementById('charCount').textContent = el.value.length + '/400';
+  }
+  // Count-up animation on scroll
+  const countEls = document.querySelectorAll('.count-up');
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting || entry.target.dataset.done) return;
+      entry.target.dataset.done = '1';
+      const el = entry.target;
+      const target = parseInt(el.dataset.target);
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      const duration = 1200;
+      const steps = 40;
+      const interval = duration / steps;
+      let current = 0;
+      const increment = target / steps;
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+        el.textContent = prefix + Math.round(current) + suffix;
+      }, interval);
+    });
+  }, { threshold: 0.5 });
+  countEls.forEach(el => countObserver.observe(el));
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
